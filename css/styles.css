@@ -4320,3 +4320,133 @@ img.u-pull-left {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+
+/* ===================================================================
+ * # STRUDEL HERO
+ * Live-coded audio player that sits on top of the intro image.
+ * Logic lives in js/strudel-hero.js
+ * ------------------------------------------------------------------- */
+.strudel-hero {
+    position        : absolute;
+    inset           : 0;
+    z-index         : 1;
+    display         : flex;
+    flex-direction  : column;
+    justify-content : flex-end;
+    align-items     : center;
+    padding         : 3rem;
+    background      : linear-gradient(to top, rgba(0, 0, 0, .72) 0%, rgba(0, 0, 0, 0) 55%);
+    color           : #fff;
+}
+
+.strudel-hero__viz {
+    position       : absolute;
+    inset          : 0;
+    width          : 100%;
+    height         : 100%;
+    pointer-events : none;
+}
+
+.strudel-hero__panel {
+    position       : relative;
+    display        : flex;
+    flex-direction : column;
+    align-items    : center;
+    gap            : 1.6rem;
+    width          : 100%;
+    max-width      : 64rem;
+}
+
+.strudel-hero__btn {
+    display         : inline-flex;
+    align-items     : center;
+    gap             : 1.2rem;
+    padding         : 1.4rem 3rem;
+    font-family     : inherit;
+    font-size       : 1.6rem;
+    letter-spacing  : .08em;
+    text-transform  : uppercase;
+    color           : #fff;
+    background      : rgba(0, 0, 0, .45);
+    border          : 1px solid rgba(255, 255, 255, .85);
+    border-radius   : 999px;
+    cursor          : pointer;
+    transition      : background-color .2s ease, color .2s ease;
+}
+
+.strudel-hero__btn:hover,
+.strudel-hero__btn:focus-visible {
+    color            : #000;
+    background-color : #fff;
+}
+
+.strudel-hero__btn:focus-visible {
+    outline        : 2px solid #fff;
+    outline-offset : 3px;
+}
+
+.strudel-hero__btn:disabled {
+    opacity : .6;
+    cursor  : wait;
+}
+
+/* play triangle, becomes a stop square while playing */
+.strudel-hero__icon {
+    display      : block;
+    width        : 0;
+    height       : 0;
+    border-style : solid;
+    border-width : .55rem 0 .55rem .95rem;
+    border-color : transparent transparent transparent currentColor;
+}
+
+.strudel-hero.is-playing .strudel-hero__icon {
+    width        : .95rem;
+    height       : .95rem;
+    border-width : 0;
+    background   : currentColor;
+}
+
+.strudel-hero__code {
+    width         : 100%;
+    padding       : 1.4rem 1.8rem;
+    font-family   : ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size     : 1.3rem;
+    line-height   : 1.55;
+    color         : #fff;
+    background    : rgba(0, 0, 0, .55);
+    border        : 1px solid rgba(255, 255, 255, .25);
+    border-radius : 4px;
+    resize        : vertical;
+    white-space   : pre;
+    overflow      : auto;
+}
+
+.strudel-hero__code:focus {
+    outline      : none;
+    border-color : rgba(255, 255, 255, .8);
+}
+
+.strudel-hero__hint {
+    margin         : 0;
+    font-size      : 1.2rem;
+    letter-spacing : .04em;
+    color          : rgba(255, 255, 255, .75);
+}
+
+.strudel-hero__hint.is-error {
+    color : #ff9c9c;
+}
+
+@media screen and (max-width: 800px) {
+    .strudel-hero {
+        padding : 1.6rem;
+    }
+
+    /* on phones keep just the button and visualizer; no room for code */
+    .strudel-hero__code,
+    .strudel-hero__hint:not(.is-error) {
+        display : none;
+    }
+}
