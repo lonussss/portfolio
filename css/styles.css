@@ -4408,6 +4408,15 @@ img.u-pull-left {
     background   : currentColor;
 }
 
+.strudel-hero__code::selection {
+    color: #000;
+    background: #fff;
+}
+.strudel-hero__code::-moz-selection {
+    color: #000;
+    background: #fff;
+}
+
 .strudel-hero__code {
     width         : 100%;
     padding       : 1.4rem 1.8rem;
